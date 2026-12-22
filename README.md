@@ -1,162 +1,83 @@
-# 👕 BajuKu – Website Penjualan Baju
+# Pengumpulan UAS Pemrograman Web Dasar
 
-Website **BajuKu** merupakan proyek Ujian Tengah Semester (UTS) mata kuliah Web Dasar. Website ini dibuat sebagai simulasi toko online untuk penjualan berbagai produk pakaian dengan menggunakan HTML, CSS, dan JavaScript.
+## Identitas Mahasiswa
 
-## 👨‍🎓 Identitas Mahasiswa
+- Nama: Marcello Eggie Diananta
+- NIM: 2405101086
+- Kelas: 5E
+- Program Studi: Teknik Informatika
+- Mata Kuliah: Pemrograman Web Dasar
+- Tahun Akademik: 2026/2027
 
-| Keterangan | Informasi |
-|---|---|
-| Nama | Marcello Eggie Diananta |
-| NIM | 2405101086 |
-| Kelas | 5E |
-| Mata Kuliah | Web Dasar |
-| Dosen Pengampu | Pak Ahsan |
-| Kegiatan | Ujian Tengah Semester (UTS) |
+## Deskripsi Aplikasi
 
-## 📌 Deskripsi Proyek
+**BajuKu** adalah aplikasi web penjualan baju berbasis PHP Native dan MySQL. Pelanggan dapat melihat katalog, memesan baju sesuai ukuran, mengunggah bukti pembayaran, dan memantau status pesanan. Admin dapat mengelola produk, pengguna, pembayaran, transaksi, dan laporan penjualan.
 
-BajuKu adalah website e-commerce sederhana yang memungkinkan pelanggan melakukan aktivitas belanja pakaian secara online.
+## Teknologi yang Digunakan
 
-Website ini dikembangkan menggunakan teknologi dasar web tanpa framework dan tanpa server/backend. Seluruh data aplikasi disimpan menggunakan **LocalStorage** pada browser.
+- Frontend: HTML, CSS, JavaScript
+- Backend: PHP Native (PHP 8.0 atau lebih baru) dengan PDO
+- Database: MySQL/MariaDB
+- Tools: Visual Studio Code, XAMPP
 
-## ✨ Fitur Website
+## Fitur yang Diimplementasikan
 
-### 🛍️ Fitur Pelanggan
-- Registrasi akun pelanggan.
-- Login dan logout.
-- Halaman beranda.
-- Katalog dengan 18 produk pakaian.
-- Pencarian produk.
-- Filter berdasarkan 8 kategori.
-- Pengurutan produk berdasarkan harga.
-- Halaman detail produk.
-- Pemesanan produk.
-- Pembayaran dengan unggah bukti pembayaran.
-- Riwayat transaksi.
-- Pengelolaan profil pengguna.
+1. Daftar akun, login, logout, dan peran admin/pelanggan.
+2. Katalog produk per kategori, pencarian, dan detail produk.
+3. Pemesanan baju berdasarkan ukuran (S, M, L, XL) dengan pengelolaan stok.
+4. Unggah bukti pembayaran dan pembatalan pesanan.
+5. Pembatalan otomatis pesanan yang melewati batas bayar.
+6. Riwayat dan detail transaksi.
+7. Pengelolaan profil, alamat, dan kata sandi.
+8. Dashboard admin serta pengelolaan produk dan pengguna.
+9. Verifikasi pembayaran, pengisian nomor resi, dan pengaturan pembayaran.
+10. Laporan penjualan.
+11. Kata sandi di-hash dan perlindungan token CSRF.
 
-### 🔐 Fitur Admin
-- Dashboard admin.
-- Menambah produk.
-- Mengedit informasi produk.
-- Menghapus produk.
-- Verifikasi pembayaran pelanggan.
-- Pengelolaan nomor resi pengiriman.
-- Laporan penjualan.
-- Pengelolaan data pengguna.
+## Struktur Folder
 
-## 🛠️ Teknologi yang Digunakan
-
-| Teknologi | Kegunaan |
-|---|---|
-| HTML5 | Membuat struktur halaman website |
-| CSS3 | Mengatur tampilan dan desain website |
-| JavaScript | Mengatur interaksi dan fungsi website |
-| LocalStorage | Menyimpan data pada browser |
-| Visual Studio Code | Editor untuk pengembangan website |
-| Live Server | Menjalankan website secara lokal |
-
-## 📁 Struktur Folder
-
-```text
-NIM-KELAS/
-│
-├── jual-baju/
-│   ├── index.html
-│   ├── css/
-│   │   └── style.css
-│   ├── js/
-│   │   └── script.js
-│   └── img/
-│       ├── produk-1.jpg
-│       ├── produk-2.jpg
-│       ├── produk-3.jpg
-│       ├── ...
-│       └── produk-18.jpg
-│
+```
+├── admin/           # Halaman admin
+├── css/             # File gaya
+├── database/        # File database.sql
+├── img/             # Foto produk dan QRIS
+├── includes/        # Konfigurasi, fungsi, header, footer, data awal
+├── js/              # File JavaScript
+├── screenshots/     # Screenshot hasil implementasi
+├── uploads/         # Bukti pembayaran
+├── index.php        # Beranda
+├── katalog.php      # Katalog
+├── produk.php       # Detail produk
+├── daftar.php       # Pendaftaran
+├── login.php        # Login
+├── logout.php       # Logout
+├── profil.php       # Profil
+├── riwayat.php      # Riwayat transaksi
+├── transaksi.php    # Detail transaksi
 └── README.md
 ```
 
-## 🚀 Cara Menjalankan Website
+## Cara Instalasi dan Menjalankan Aplikasi
 
-1. Download atau clone repository ini.
-2. Buka folder proyek menggunakan Visual Studio Code.
-3. Masuk ke folder `jual-baju`.
-4. Pastikan folder `img` berisi foto produk dengan nama `produk-1.jpg` sampai `produk-18.jpg`.
-5. Buka file `index.html`.
-6. Klik kanan, kemudian pilih **Open with Live Server**.
-7. Website BajuKu siap digunakan melalui browser.
+1. Clone repository ke folder `htdocs`:
+   ```bash
+   cd C:\xampp\htdocs
+   git clone https://github.com/Marcello2811/MarcelloEggieDiananta_2405101086_5E_TIF.git bajuku-php
+   ```
+2. Buka XAMPP Control Panel, lalu Start **Apache** dan **MySQL**.
+3. Buka `http://localhost/phpmyadmin`, pilih menu **Import**, lalu import `database/database.sql`. Database `bajuku` dibuat otomatis oleh file tersebut.
+4. Sesuaikan koneksi di `includes/config.php` jika perlu (bawaan: user `root`, tanpa password).
+5. Buka `http://localhost/bajuku-php/`. Akun admin dan data produk awal dibuat otomatis.
 
-Website juga dapat dijalankan dengan membuka file `index.html` secara langsung melalui browser.
+Akun admin untuk pengujian: `admin@toko.com` / `admin123`
 
-## 🔑 Akun Admin Demo
+## Database
 
-Gunakan akun berikut untuk mengakses halaman admin:
+- DBMS: MySQL/MariaDB
+- Versi Database: [isi sesuai versi di phpMyAdmin]
+- Nama Database: `bajuku`
+- File Database: `database/database.sql`
 
-| Keterangan | Akun |
-|---|---|
-| Email | `admin@toko.com` |
-| Password | `admin123` |
+## Screenshot Hasil Implementasi
 
-**Catatan:** Akun tersebut merupakan akun demo untuk keperluan pengujian dan UTS, bukan akun produksi.
-
-## 🖼️ Informasi Foto Produk
-
-Foto produk disimpan di dalam folder:
-
-```text
-jual-baju/img/
-```
-
-Gunakan format penamaan berikut:
-
-```text
-produk-1.jpg
-produk-2.jpg
-produk-3.jpg
-...
-produk-18.jpg
-```
-
-Jika foto produk belum tersedia, website akan menampilkan ikon pakaian sebagai pengganti.
-
-Informasi tambahan mengenai foto produk dapat dilihat pada file `img/README.txt`.
-
-## 🔄 Reset Data Website
-
-Untuk menghapus seluruh data yang tersimpan di LocalStorage:
-
-1. Buka website melalui browser.
-2. Tekan tombol `F12` pada keyboard.
-3. Pilih tab **Console**.
-4. Masukkan perintah berikut:
-
-```javascript
-localStorage.clear();
-```
-
-5. Tekan Enter.
-6. Muat ulang halaman website.
-
-**Perhatian:** Perintah tersebut akan menghapus seluruh data aplikasi yang tersimpan di LocalStorage browser.
-
-## ⚠️ Catatan Pengembangan
-
-- Website dibuat menggunakan HTML, CSS, dan JavaScript murni.
-- Tidak menggunakan framework.
-- Tidak menggunakan database server.
-- Data disimpan secara lokal melalui LocalStorage.
-- Website ditujukan untuk pembelajaran dan simulasi UTS, bukan transaksi komersial sebenarnya.
-
----
-
-## 👨‍💻 Pengembang
-
-**Marcello Eggie Diananta**
-
-NIM: `2405101086`  
-Kelas: `5E`
-
-Proyek Ujian Tengah Semester (UTS) – Web Dasar.
-
-**Terima kasih telah mengunjungi repository BajuKu!**
+Seluruh screenshot hasil implementasi aplikasi tersedia di folder `screenshots/`.
